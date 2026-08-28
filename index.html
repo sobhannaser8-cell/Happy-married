@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>دعوت‌نامه</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            background: #f4eee4;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        /* =========================
+           صفحه مهر
+        ========================= */
+
+        .seal-page {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #fffdf9 0%,
+                    #f4eee4 65%,
+                    #e5d8c7 100%
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            z-index: 10;
+
+            transition:
+                opacity 0.35s ease,
+                visibility 0.35s ease;
+        }
+
+        .instruction {
+            position: absolute;
+            top: 15%;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,0.65);
+
+            color: #624f43;
+            font-size: 40px;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.08);
+
+            backdrop-filter: blur(8px);
+        }
+
+        /* =========================
+           مهر
+        ========================= */
+
+        .seal {
+            position: relative;
+
+            width: 175px;
+            height: 175px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #d64a50 0%,
+                    #a91d26 40%,
+                    #78121a 72%,
+                    #4e070d 100%
+                );
+
+            box-shadow:
+                inset 8px 8px 15px
+                rgba(255,255,255,0.15),
+
+                inset -12px -14px 20px
+                rgba(50,0,0,0.35),
+
+                0 25px 45px
+                rgba(80,20,15,0.28);
+
+            transform: rotate(-3deg);
+
+            animation:
+                floating 2.8s infinite ease-in-out;
+
+            touch-action: manipulation;
+        }
+
+        .seal::before {
+            content: "";
+
+            position: absolute;
+            inset: 18px;
+
+            border: 2px solid
+                rgba(255,225,205,0.45);
+
+            border-radius: 50%;
+        }
+
+        /* =========================
+           گل طبیعی‌تر
+        ========================= */
+
+        .flower {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            width: 82px;
+            height: 82px;
+
+            transform:
+                translate(-50%, -50%);
+        }
+
+        .petal {
+            position: absolute;
+
+            width: 29px;
+            height: 43px;
+
+            left: 27px;
+            top: 4px;
+
+            background:
+                radial-gradient(
+                    ellipse at 45% 30%,
+                    #fffaf3 0%,
+                    #f5dfce 45%,
+                    #d9bca8 100%
+                );
+
+            border-radius:
+                70% 70% 55% 55%;
+
+            transform-origin:
+                14.5px 37px;
+
+            box-shadow:
+                inset 2px 2px 4px
+                rgba(255,255,255,0.7),
+
+                inset -2px -3px 5px
+                rgba(100,50,30,0.12);
+
+            opacity: 0.96;
+        }
+
+        .petal:nth-child(1) {
+            transform: rotate(0deg);
+        }
+
+        .petal:nth-child(2) {
+            transform: rotate(72deg);
+        }
+
+        .petal:nth-child(3) {
+            transform: rotate(144deg);
+        }
+
+        .petal:nth-child(4) {
+            transform: rotate(216deg);
+        }
+
+        .petal:nth-child(5) {
+            transform: rotate(288deg);
+        }
+
+        .flower-center {
+            position: absolute;
+
+            width: 25px;
+            height: 25px;
+
+            left: 28px;
+            top: 28px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #ffe8a6 0%,
+                    #e6a52f 50%,
+                    #a96512 100%
+                );
+
+            box-shadow:
+                inset 2px 2px 4px
+                rgba(255,255,255,0.4),
+
+                0 2px 5px
+                rgba(50,0,0,0.35);
+        }
+
+        /* =========================
+           ترک
+        ========================= */
+
+        .crack {
+            position: absolute;
+
+            width: 5px;
+            height: 120px;
+
+            background: #f8ddd2;
+
+            left: 50%;
+            top: 27px;
+
+            transform:
+                translateX(-50%)
+                rotate(8deg);
+
+            opacity: 0;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 1px 2px
+                rgba(50,0,0,0.6);
+        }
+
+        .crack::before,
+        .crack::after {
+            content: "";
+
+            position: absolute;
+
+            width: 5px;
+            height: 55px;
+
+            background: #f8ddd2;
+
+            border-radius: 5px;
+        }
+
+        .crack::before {
+            top: 30px;
+            left: -18px;
+
+            transform: rotate(-42deg);
+        }
+
+        .crack::after {
+            top: 55px;
+            left: 18px;
+
+            transform: rotate(43deg);
+        }
+
+        /* =========================
+           انیمیشن شکستن
+        ========================= */
+
+        .seal-page.cracking .crack {
+            opacity: 1;
+
+            animation:
+                crackAppear
+                0.2s
+                forwards;
+        }
+
+        .seal-page.cracking .seal {
+            animation:
+                breakSeal
+                0.35s
+                forwards
+                ease-in-out;
+        }
+
+        .seal-page.closed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes floating {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(-3deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-9px)
+                    rotate(2deg);
+            }
+        }
+
+        @keyframes crackAppear {
+
+            from {
+                transform:
+                    translateX(-50%)
+                    rotate(8deg)
+                    scaleY(0);
+            }
+
+            to {
+                transform:
+                    translateX(-50%)
+                    rotate(8deg)
+                    scaleY(1);
+            }
+        }
+
+        @keyframes breakSeal {
+
+            0% {
+                transform:
+                    scale(1)
+                    rotate(-3deg);
+
+                opacity: 1;
+            }
+
+            45% {
+                transform:
+                    scale(1.05)
+                    rotate(3deg);
+            }
+
+            100% {
+                transform:
+                    scale(1.3)
+                    rotate(-7deg);
+
+                opacity: 0;
+            }
+        }
+
+        /* =========================
+           صفحه دعوتنامه
+        ========================= */
+
+        .invitation-page {
+            position: fixed;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #f4eee4;
+
+            opacity: 0;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .invitation-page.show {
+            opacity: 1;
+        }
+
+        /* =========================
+           دکمه سبز آدرس
+        ========================= */
+
+        .hall-button {
+            position: absolute;
+
+            top: 12px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 10;
+
+            padding: 11px 25px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2ecc71,
+                    #159957
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-family: Tahoma, Arial, sans-serif;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0,0,0,0.18);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+        }
+
+        .hall-button:active {
+            transform:
+                translateX(-50%)
+                scale(0.94);
+
+            box-shadow:
+                0 2px 8px
+                rgba(0,0,0,0.15);
+        }
+
+        /* =========================
+           تصویر
+        ========================= */
+
+        .invitation-image {
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            left: 0;
+            top: 0;
+
+            transform:
+                translateY(100%);
+
+            padding-top: 0;
+        }
+
+        .invitation-page.show
+        .invitation-image {
+            animation:
+                imageRise
+                6s
+                cubic-bezier(
+                    0.18,
+                    0.8,
+                    0.22,
+                    1
+                )
+                forwards;
+        }
+
+        @keyframes imageRise {
+
+            from {
+                transform:
+                    translateY(100%);
+            }
+
+            to {
+                transform:
+                    translateY(0);
+            }
+        }
+
+        /* =========================
+           وضعیت موسیقی
+        ========================= */
+
+        .music-status {
+            position: fixed;
+
+            right: 12px;
+            bottom: 15px;
+
+            padding: 8px 13px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(20,15,10,0.72);
+
+            color: white;
+
+            font-size: 11px;
+
+            opacity: 0;
+
+            z-index: 20;
+
+            backdrop-filter: blur(8px);
+        }
+
+        .invitation-page.show
+        .music-status {
+            animation:
+                statusShow
+                0.5s
+                ease
+                6.2s
+                forwards;
+        }
+
+        @keyframes statusShow {
+            to {
+                opacity: 0.8;
+            }
+        }
+
+        /* موبایل */
+
+        @media (max-width: 400px) {
+
+            .seal {
+                width: 155px;
+                height: 155px;
+            }
+
+            .instruction {
+                font-size: 12px;
+            }
+
+            .hall-button {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         صفحه مهر
+    ========================= -->
+
+    <div
+        class="seal-page"
+        id="sealPage">
+
+        <div class="instruction">
+            برای باز کردن دعوتنامه مهر را بزنید
+        </div>
+
+        <button
+            class="seal"
+            id="seal"
+            aria-label="باز کردن دعوتنامه">
+
+            <div class="flower">
+
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+
+                <div class="flower-center"></div>
+
+            </div>
+
+            <div class="crack"></div>
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         دعوتنامه
+    ========================= -->
+
+    <div
+        class="invitation-page"
+        id="invitationPage">
+
+        <!-- دکمه آدرس -->
+
+        <a
+            class="hall-button"
+            href="https://balad.ir/p/1hgU2TJVfM0Uf1"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            آدرس تالار
+
+        </a>
+
+
+        <!-- عکس -->
+
+        <img
+            class="invitation-image"
+            id="invitationImage"
+            src="https://uploadkon.ir/uploads/9af328_26CamScanner-08-28-2026-19-13.jpg"
+            alt="دعوت‌نامه">
+
+
+        <div class="music-status">
+            در حال پخش
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         آهنگ
+    ========================= -->
+
+    <audio
+        id="music"
+        preload="auto"
+        src="https://uploadkon.ir/uploads/7d5428_26badabada.mp3">
+    </audio>
+
+
+    <!-- =========================
+         JavaScript
+    ========================= -->
+
+    <script>
+
+        const sealPage =
+            document.getElementById("sealPage");
+
+        const seal =
+            document.getElementById("seal");
+
+        const invitationPage =
+            document.getElementById(
+                "invitationPage"
+            );
+
+        const music =
+            document.getElementById("music");
+
+
+        let opened = false;
+
+
+        seal.addEventListener(
+            "click",
+            function () {
+
+                if (opened) {
+                    return;
+                }
+
+                opened = true;
+
+
+                /*
+
+                    ۰.۵ ثانیه بعد:
+                    ترک مهر
+
+                */
+
+                setTimeout(
+                    function () {
+
+                        sealPage.classList.add(
+                            "cracking"
+                        );
+
+                    },
+                    500
+                );
+
+
+                /*
+
+                    ۰.۳۵ ثانیه بعد:
+                    مهر محو می‌شود
+                    عکس و آهنگ می‌آیند
+
+                    مجموعاً:
+                    ۰.۵ + ۰.۳۵ = ۰.۸۵ ثانیه
+
+                */
+
+                setTimeout(
+                    async function () {
+
+                        sealPage.classList.add(
+                            "closed"
+                        );
+
+                        invitationPage.classList.add(
+                            "show"
+                        );
+
+
+                        /* پخش آهنگ */
+
+                        try {
+
+                            music.currentTime = 0;
+
+                            await music.play();
+
+                        }
+
+                        catch (error) {
+
+                            console.log(
+                                "پخش آهنگ توسط مرورگر مسدود شد:",
+                                error
+                            );
+
+                        }
+
+                    },
+                    850
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
